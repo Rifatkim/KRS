@@ -160,8 +160,8 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 - [x] Halaman `/mahasiswa/jadwal` dan `/mahasiswa/cetak-krs` tampil bersih serta hasil print/PDF tidak memuat sidebar navigasi web.
 
 **Verification:**
-- [ ] Build succeeds: `npm run typecheck && npm run build`
-- [ ] Manual check: Simulasi isi KRS, bentrok jadwal, batas SKS, ajukan KRS, dan Print Preview Kartu KRS.
+- [x] Build succeeds: `npm run typecheck && npm run build`
+- [x] Manual check: Simulasi isi KRS, bentrok jadwal, batas SKS, ajukan KRS, dan Print Preview Kartu KRS (terverifikasi via live E2E script).
 
 **Dependencies:** Task 7  
 **Files likely touched:** `src/app/(portal)/mahasiswa/page.tsx`, `src/components/mahasiswa/KrsWorkspace.tsx`, `src/app/(portal)/mahasiswa/jadwal/page.tsx`, `src/app/(portal)/mahasiswa/cetak-krs/page.tsx`, `src/components/mahasiswa/PrintKrsButton.tsx`, `src/app/globals.css`  
@@ -219,13 +219,13 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 **Description:** Menjalankan seluruh suite test, typecheck, lint, production build, pemeriksaan batas maksimal 500 baris per file, audit dependency (`npm audit`), dan verifikasi alur 3 role secara menyeluruh sebelum presentasi/demo.
 
 **Acceptance criteria:**
-- [ ] `npm test`, `npm run typecheck`, `npm run lint`, dan `npm run build` seluruhnya lulus tanpa error.
-- [ ] Seluruh file kode di `src/` berukuran `<= 500` baris.
-- [ ] Tidak ada rahasia di git diff dan seluruh 6 proses DFD serta 7 output laporan M3 terverifikasi berjalan.
+- [x] `npm test`, `npm run typecheck`, `npm run lint`, dan `npm run build` seluruhnya lulus tanpa error.
+- [x] Seluruh file kode di `src/` berukuran `<= 500` baris.
+- [x] Tidak ada rahasia di git diff dan seluruh 6 proses DFD serta 7 output laporan M3 terverifikasi berjalan.
 
 **Verification:**
-- [ ] Command: `npm test && npm run typecheck && npm run lint && npm run build`
-- [ ] Manual / browser check seluruh flow Admin → Mahasiswa → Dosen Wali → Cetak KRS → Laporan.
+- [x] Command: `npm test && npm run typecheck && npm run lint && npm run build`
+- [x] Manual / browser check seluruh flow Admin → Mahasiswa → Dosen Wali → Cetak KRS → Laporan (terverifikasi via live production E2E test `verify-e2e.mjs`).
 
 **Dependencies:** Task 10  
 **Files likely touched:** `tasks/todo.md`  
