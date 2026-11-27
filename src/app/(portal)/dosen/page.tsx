@@ -1,13 +1,10 @@
-import { redirect } from 'next/navigation';
 import { ValidationQueue } from '@/components/dosen/ValidationQueue';
-import { getSession } from '@/lib/auth/session';
+import { requirePortalRole } from '@/lib/auth/guard';
 import { listAdviseeKrs } from '@/lib/dosen/validation-service';
 
 export default async function DosenValidationPage() {
-  const session = await getSession();
-  if (!session?.idDosen) redirect('/login');
-
-  const advisees = await listAdviseeKrs(session.idDosen);
+  const session = await requirePortalRole('dosen');
+  const advisees = await listAdviseeKrs(session.idDosen!);
 
   return (
     <div className="flex flex-col gap-4">

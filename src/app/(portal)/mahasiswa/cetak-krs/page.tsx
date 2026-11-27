@@ -1,13 +1,10 @@
-import { redirect } from 'next/navigation';
 import { PrintKrsButton } from '@/components/mahasiswa/PrintKrsButton';
-import { getSession } from '@/lib/auth/session';
+import { requirePortalRole } from '@/lib/auth/guard';
 import { getStudentKrsSnapshot } from '@/lib/krs/krs-transaction';
 
 export default async function CetakKrsPage() {
-  const session = await getSession();
-  if (!session?.nim) redirect('/login');
-
-  const snapshot = await getStudentKrsSnapshot(session.nim);
+  const session = await requirePortalRole('mahasiswa');
+  const snapshot = await getStudentKrsSnapshot(session.nim!);
 
   return (
     <div className="flex flex-col gap-6">

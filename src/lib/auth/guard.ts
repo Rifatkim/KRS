@@ -1,5 +1,27 @@
+import { redirect } from 'next/navigation';
 import { AppError } from '@/lib/api-response';
+import { getRedirectPathByRole } from './login-service';
 import { getSession, type Role, type SessionPayload } from './session';
+
+export function resolvePortalRedirect(
+  session: SessionPayload | null,
+  requiredRole: Role
+): string | null {
+  if (!session) return '/login';
+  if (session.role !== requiredRole) return getRedirectPathByRole(session.role);
+  if (requiredRole === 'mahasiswa' && !session.nim) return '/login';
+  if (requiredRole === 'dosen' && !session.idDosen) return '/login';
+  return null;
+}
+
+export async function requirePortalRole(requiredRole: Role): Promise<SessionPayload> {
+  const session = await getSession();
+  const redirectTarget = resolvePortalRedirect(session, requiredRole);
+  if (redirectTarget) {
+    redirect(redirectTarget);
+  }
+  return session!;
+}
 
 export async function requireSession(): Promise<SessionPayload> {
   const session = await getSession();

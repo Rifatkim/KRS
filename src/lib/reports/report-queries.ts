@@ -1,6 +1,7 @@
 import { and, asc, count, eq, ilike, inArray, or } from 'drizzle-orm';
 import { ACTIVE_PERIODE, getMaxSksByIps } from '@/config/sks-rules';
 import { getDb } from '@/db';
+import { parsePaginationParams } from '@/lib/api-response';
 import {
   detailKrs,
   dosen,
@@ -90,8 +91,7 @@ export async function getStudentSksReport(params: {
 }): Promise<PaginatedResult<StudentSksReportRow>> {
   const db = getDb();
   const periode = params.periode ?? ACTIVE_PERIODE;
-  const page = Math.max(1, params.page ?? 1);
-  const pageSize = Math.min(200, Math.max(1, params.pageSize ?? 50));
+  const { page, pageSize } = parsePaginationParams(params.page, params.pageSize, 50, 2000);
   const q = params.q?.trim();
 
   const searchCond = q
@@ -163,8 +163,7 @@ export async function getClassQuotaReport(params: {
 }): Promise<PaginatedResult<ClassQuotaReportRow>> {
   const db = getDb();
   const periode = params.periode ?? ACTIVE_PERIODE;
-  const page = Math.max(1, params.page ?? 1);
-  const pageSize = Math.min(200, Math.max(1, params.pageSize ?? 50));
+  const { page, pageSize } = parsePaginationParams(params.page, params.pageSize, 50, 2000);
   const q = params.q?.trim();
 
   const whereClause = q

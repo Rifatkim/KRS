@@ -3,6 +3,12 @@
 import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import {
   Table,
@@ -13,6 +19,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import type { DosenSummary, MahasiswaSummary } from '@/lib/admin/master-service';
+import { ConfirmDeleteButton } from './ConfirmDeleteButton';
 
 export function MahasiswaPanel({
   items,
@@ -31,6 +38,14 @@ export function MahasiswaPanel({
   const [idDosen, setIdDosen] = useState(() => String(dosenList[0]?.idDosen ?? ''));
   const [password, setPassword] = useState('mhs123');
   const [submitting, setSubmitting] = useState(false);
+
+  const [editing, setEditing] = useState<MahasiswaSummary | null>(null);
+  const [editNama, setEditNama] = useState('');
+  const [editProdi, setEditProdi] = useState('');
+  const [editSmt, setEditSmt] = useState('1');
+  const [editIps, setEditIps] = useState('0.00');
+  const [editIdDosen, setEditIdDosen] = useState('');
+  const [editPass, setEditPass] = useState('');
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
@@ -58,6 +73,52 @@ export function MahasiswaPanel({
       setNim('');
       setNama('');
       onChanged();
+    } catch {
+      toast.error('Tidak dapat terhubung ke server.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  function startEdit(m: MahasiswaSummary) {
+    setEditing(m);
+    setEditNama(m.nama);
+    setEditProdi(m.prodi);
+    setEditSmt(String(m.smt));
+    setEditIps(m.ips);
+    setEditIdDosen(String(m.idDosen));
+    setEditPass('');
+  }
+
+  async function handleUpdate(e: FormEvent) {
+    e.preventDefault();
+    if (!editing) return;
+    setSubmitting(true);
+    try {
+      const payload: Record<string, unknown> = {
+        nama: editNama,
+        prodi: editProdi,
+        smt: Number(editSmt),
+        ips: Number(editIps),
+        idDosen: Number(editIdDosen),
+      };
+      if (editPass.trim()) payload.password = editPass;
+
+      const res = await fetch(`/api/admin/mahasiswa/${encodeURIComponent(editing.nim)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        toast.error(json?.error?.message ?? 'Gagal memperbarui mahasiswa.');
+        return;
+      }
+      toast.success('Data mahasiswa diperbarui.');
+      setEditing(null);
+      onChanged();
+    } catch {
+      toast.error('Tidak dapat terhubung ke server.');
     } finally {
       setSubmitting(false);
     }
@@ -124,14 +185,53 @@ export function MahasiswaPanel({
               <TableCell>{m.ips}</TableCell>
               <TableCell>{m.dosenNama ?? m.idDosen}</TableCell>
               <TableCell className="text-right">
-                <Button variant="destructive" size="sm" onClick={() => handleDelete(m.nim)}>
-                  Hapus
-                </Button>
+                <div className="flex justify-end gap-2">
+                  <Button variant="outline" size="sm" onClick={() => startEdit(m)}>
+                    Edit
+                  </Button>
+                  <ConfirmDeleteButton
+                    itemLabel={`Mahasiswa ${m.nama} (${m.nim})`}
+                    onConfirm={() => handleDelete(m.nim)}
+                  />
+                </div>
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
+
+      <Dialog open={editing !== null} onOpenChange={(open) => !open && setEditing(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit Mahasiswa {editing?.nim}</DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleUpdate} className="flex flex-col gap-3">
+            <Input placeholder="Nama" value={editNama} onChange={(e) => setEditNama(e.target.value)} required />
+            <Input placeholder="Prodi" value={editProdi} onChange={(e) => setEditProdi(e.target.value)} required />
+            <div className="grid grid-cols-2 gap-2">
+              <Input type="number" min={1} max={14} placeholder="Semester" value={editSmt} onChange={(e) => setEditSmt(e.target.value)} required />
+              <Input type="number" step="0.01" min={0} max={4} placeholder="IPS" value={editIps} onChange={(e) => setEditIps(e.target.value)} required />
+            </div>
+            <select
+              aria-label="Edit Dosen Wali"
+              className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+              value={editIdDosen}
+              onChange={(e) => setEditIdDosen(e.target.value)}
+              required
+            >
+              {dosenList.map((d) => (
+                <option key={d.idDosen} value={d.idDosen}>
+                  {d.nama} ({d.nidn})
+                </option>
+              ))}
+            </select>
+            <Input type="password" placeholder="Password Baru (opsional)" value={editPass} onChange={(e) => setEditPass(e.target.value)} />
+            <Button type="submit" disabled={submitting}>
+              {submitting ? 'Menyimpan...' : 'Simpan Perubahan'}
+            </Button>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import type { NextRequest } from 'next/server';
-import { handleApiError, ok } from '@/lib/api-response';
+import { handleApiError, ok, parsePaginationParams } from '@/lib/api-response';
 import {
   CreateDosenSchema,
   createDosenWithAccount,
@@ -11,9 +11,10 @@ export async function GET(request: NextRequest) {
   try {
     await requireRole(['admin']);
     const sp = request.nextUrl.searchParams;
+    const { page, pageSize } = parsePaginationParams(sp.get('page'), sp.get('pageSize'));
     const result = await listDosen({
-      page: Number(sp.get('page') ?? 1),
-      pageSize: Number(sp.get('pageSize') ?? 20),
+      page,
+      pageSize,
       q: sp.get('q') ?? undefined,
     });
     return ok(result);

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { ACTIVE_PERIODE } from '@/config/sks-rules';
-import { handleApiError, ok } from '@/lib/api-response';
+import { AppError, handleApiError, ok } from '@/lib/api-response';
 import { requireRole } from '@/lib/auth/guard';
 import {
   getAdvisorApprovalReport,
@@ -10,6 +10,9 @@ import {
 export async function GET(request: NextRequest) {
   try {
     const session = await requireRole(['admin', 'dosen']);
+    if (session.role === 'dosen' && !session.idDosen) {
+      throw new AppError('FORBIDDEN', 'ID dosen tidak ditemukan di sesi.', 403);
+    }
     const sp = request.nextUrl.searchParams;
     const periode = sp.get('periode') ?? ACTIVE_PERIODE;
     const format = sp.get('format');

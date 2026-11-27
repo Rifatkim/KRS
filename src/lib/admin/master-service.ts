@@ -2,7 +2,7 @@ import { asc, count, eq, ilike, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { getDb } from '@/db';
 import { dosen, kelas, krs, mahasiswa, mataKuliah, pengguna } from '@/db/schema';
-import { AppError } from '@/lib/api-response';
+import { AppError, parsePaginationParams } from '@/lib/api-response';
 import { hashPassword } from '@/lib/auth/password';
 import {
   CreateDosenSchema,
@@ -325,8 +325,7 @@ export async function listDosen(params: {
   q?: string;
 }): Promise<PaginatedResult<DosenSummary>> {
   const db = getDb();
-  const page = Math.max(1, params.page);
-  const pageSize = Math.min(100, Math.max(1, params.pageSize));
+  const { page, pageSize } = parsePaginationParams(params.page, params.pageSize);
   const q = params.q?.trim();
   const whereClause = q
     ? or(ilike(dosen.nidn, `%${q}%`), ilike(dosen.nama, `%${q}%`))
@@ -367,8 +366,7 @@ export async function listMahasiswa(params: {
   q?: string;
 }): Promise<PaginatedResult<MahasiswaSummary>> {
   const db = getDb();
-  const page = Math.max(1, params.page);
-  const pageSize = Math.min(100, Math.max(1, params.pageSize));
+  const { page, pageSize } = parsePaginationParams(params.page, params.pageSize);
   const q = params.q?.trim();
   const whereClause = q
     ? or(
@@ -418,8 +416,7 @@ export async function listMataKuliah(params: {
   q?: string;
 }) {
   const db = getDb();
-  const page = Math.max(1, params.page);
-  const pageSize = Math.min(100, Math.max(1, params.pageSize));
+  const { page, pageSize } = parsePaginationParams(params.page, params.pageSize);
   const q = params.q?.trim();
   const whereClause = q
     ? or(ilike(mataKuliah.kdMk, `%${q}%`), ilike(mataKuliah.nmMk, `%${q}%`))

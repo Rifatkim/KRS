@@ -1,8 +1,10 @@
 import { KelasManager } from '@/components/admin/KelasManager';
 import { listKelas } from '@/lib/admin/kelas-service';
 import { listDosen, listMataKuliah } from '@/lib/admin/master-service';
+import { requirePortalRole } from '@/lib/auth/guard';
 
 export default async function AdminKelasPage() {
+  await requirePortalRole('admin');
   const [kelasRes, mkRes, dosenRes] = await Promise.all([
     listKelas({ page: 1, pageSize: 100 }),
     listMataKuliah({ page: 1, pageSize: 100 }),

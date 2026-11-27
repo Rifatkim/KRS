@@ -1,15 +1,36 @@
 import { ACTIVE_PERIODE } from '@/config/sks-rules';
 import { ReportsDashboard } from '@/components/reports/ReportsDashboard';
+import { parsePaginationParams } from '@/lib/api-response';
+import { requirePortalRole } from '@/lib/auth/guard';
 import {
   getAdvisorApprovalReport,
   getClassQuotaReport,
   getStudentSksReport,
 } from '@/lib/reports/report-queries';
 
-export default async function AdminReportsPage() {
+export default async function AdminReportsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; page?: string }>;
+}) {
+  await requirePortalRole('admin');
+  const sp = await searchParams;
+  const query = sp.q?.trim() ?? '';
+  const { page, pageSize } = parsePaginationParams(sp.page, 25, 25);
+
   const [sksRes, kelasRes, advisorRes] = await Promise.all([
-    getStudentSksReport({ periode: ACTIVE_PERIODE, page: 1, pageSize: 100 }),
-    getClassQuotaReport({ periode: ACTIVE_PERIODE, page: 1, pageSize: 100 }),
+    getStudentSksReport({
+      periode: ACTIVE_PERIODE,
+      page,
+      pageSize,
+      q: query || undefined,
+    }),
+    getClassQuotaReport({
+      periode: ACTIVE_PERIODE,
+      page,
+      pageSize,
+      q: query || undefined,
+    }),
     getAdvisorApprovalReport({ periode: ACTIVE_PERIODE }),
   ]);
 
@@ -23,8 +44,9 @@ export default async function AdminReportsPage() {
       </div>
       <ReportsDashboard
         periode={ACTIVE_PERIODE}
-        studentSks={sksRes.data}
-        classQuotas={kelasRes.data}
+        query={query}
+        studentSks={sksRes}
+        classQuotas={kelasRes}
         advisorApprovals={advisorRes}
       />
     </div>

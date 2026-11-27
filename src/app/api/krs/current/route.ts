@@ -10,8 +10,11 @@ export async function GET(request: NextRequest) {
     if (!session.nim) {
       throw new AppError('FORBIDDEN', 'NPM mahasiswa tidak ditemukan di sesi.', 403);
     }
-    const periode = request.nextUrl.searchParams.get('periode') ?? ACTIVE_PERIODE;
-    const snapshot = await getStudentKrsSnapshot(session.nim, periode);
+    const reqPeriode = request.nextUrl.searchParams.get('periode');
+    if (reqPeriode && reqPeriode !== ACTIVE_PERIODE) {
+      throw new AppError('BAD_REQUEST', 'Periode KRS tidak aktif.', 400);
+    }
+    const snapshot = await getStudentKrsSnapshot(session.nim, ACTIVE_PERIODE);
     return ok(snapshot);
   } catch (err) {
     return handleApiError(err);

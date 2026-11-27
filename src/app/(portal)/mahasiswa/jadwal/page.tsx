@@ -1,4 +1,3 @@
-import { redirect } from 'next/navigation';
 import { Badge } from '@/components/ui/badge';
 import {
   Table,
@@ -8,15 +7,13 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { getSession } from '@/lib/auth/session';
+import { requirePortalRole } from '@/lib/auth/guard';
 import { getStudentKrsSnapshot } from '@/lib/krs/krs-transaction';
 import { HARI_ORDER, toMinutes } from '@/lib/krs/schedule-utils';
 
 export default async function MahasiswaJadwalPage() {
-  const session = await getSession();
-  if (!session?.nim) redirect('/login');
-
-  const snapshot = await getStudentKrsSnapshot(session.nim);
+  const session = await requirePortalRole('mahasiswa');
+  const snapshot = await getStudentKrsSnapshot(session.nim!);
   const sorted = [...snapshot.activeItems].sort((a, b) => {
     const dayDiff = (HARI_ORDER[a.hari] ?? 99) - (HARI_ORDER[b.hari] ?? 99);
     if (dayDiff !== 0) return dayDiff;

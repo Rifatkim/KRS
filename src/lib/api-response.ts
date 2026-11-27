@@ -55,6 +55,31 @@ export function fail(
   return NextResponse.json({ error }, { status });
 }
 
+export function parsePaginationParams(
+  rawPage: string | number | null | undefined,
+  rawPageSize: string | number | null | undefined,
+  defaultPageSize = 20,
+  maxPageSize = 100
+): { page: number; pageSize: number } {
+  const numPage = Number(rawPage);
+  const numSize = Number(rawPageSize);
+  const page =
+    rawPage !== null &&
+    rawPage !== undefined &&
+    rawPage !== '' &&
+    Number.isFinite(numPage)
+      ? Math.max(1, Math.trunc(numPage))
+      : 1;
+  const pageSize =
+    rawPageSize !== null &&
+    rawPageSize !== undefined &&
+    rawPageSize !== '' &&
+    Number.isFinite(numSize)
+      ? Math.min(maxPageSize, Math.max(1, Math.trunc(numSize)))
+      : defaultPageSize;
+  return { page, pageSize };
+}
+
 export function handleApiError(err: unknown): NextResponse<ApiErrorBody> {
   if (err instanceof AppError) {
     return fail(err.code, err.message, err.status, err.details);

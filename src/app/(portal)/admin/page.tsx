@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { getAdminOverviewCounts } from '@/lib/admin/master-service';
+import { requirePortalRole } from '@/lib/auth/guard';
 
 export default async function AdminDashboardPage() {
+  await requirePortalRole('admin');
   const counts = await getAdminOverviewCounts();
 
   const stats = [

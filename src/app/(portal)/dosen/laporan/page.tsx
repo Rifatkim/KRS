@@ -1,26 +1,33 @@
-import { redirect } from 'next/navigation';
 import { ACTIVE_PERIODE } from '@/config/sks-rules';
 import { ReportsDashboard } from '@/components/reports/ReportsDashboard';
-import { getSession } from '@/lib/auth/session';
+import { parsePaginationParams } from '@/lib/api-response';
+import { requirePortalRole } from '@/lib/auth/guard';
 import {
   getAdvisorApprovalReport,
   getStudentSksReport,
 } from '@/lib/reports/report-queries';
 
-export default async function DosenReportsPage() {
-  const session = await getSession();
-  if (!session?.idDosen) redirect('/login');
+export default async function DosenReportsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; page?: string }>;
+}) {
+  const session = await requirePortalRole('dosen');
+  const sp = await searchParams;
+  const query = sp.q?.trim() ?? '';
+  const { page, pageSize } = parsePaginationParams(sp.page, 25, 25);
 
   const [sksRes, advisorRes] = await Promise.all([
     getStudentSksReport({
       periode: ACTIVE_PERIODE,
-      page: 1,
-      pageSize: 100,
-      idDosenFilter: session.idDosen,
+      page,
+      pageSize,
+      q: query || undefined,
+      idDosenFilter: session.idDosen!,
     }),
     getAdvisorApprovalReport({
       periode: ACTIVE_PERIODE,
-      idDosenFilter: session.idDosen,
+      idDosenFilter: session.idDosen!,
     }),
   ]);
 
@@ -34,8 +41,12 @@ export default async function DosenReportsPage() {
       </div>
       <ReportsDashboard
         periode={ACTIVE_PERIODE}
-        studentSks={sksRes.data}
-        classQuotas={[]}
+        query={query}
+        studentSks={sksRes}
+        classQuotas={{
+          data: [],
+          pagination: { page: 1, pageSize: 25, totalItems: 0, totalPages: 1 },
+        }}
         advisorApprovals={advisorRes}
         showClassQuota={false}
       />

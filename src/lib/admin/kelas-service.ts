@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { getDb } from '@/db';
 import { dosen, kelas, mataKuliah, type HariKuliah } from '@/db/schema';
 import { mapDbError, type PaginatedResult } from '@/lib/admin/master-service';
-import { AppError } from '@/lib/api-response';
+import { AppError, parsePaginationParams } from '@/lib/api-response';
 import {
   formatShortTime,
   isScheduleOverlapping,
@@ -231,8 +231,7 @@ export async function listKelas(params: {
   q?: string;
 }): Promise<PaginatedResult<KelasWithMeta>> {
   const db = getDb();
-  const page = Math.max(1, params.page);
-  const pageSize = Math.min(100, Math.max(1, params.pageSize));
+  const { page, pageSize } = parsePaginationParams(params.page, params.pageSize, 50);
   const q = params.q?.trim();
 
   const whereClause = q

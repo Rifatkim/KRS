@@ -3,6 +3,12 @@
 import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import {
   Table,
@@ -13,6 +19,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import type { DosenSummary } from '@/lib/admin/master-service';
+import { ConfirmDeleteButton } from './ConfirmDeleteButton';
 
 export function DosenPanel({
   items,
@@ -25,6 +32,11 @@ export function DosenPanel({
   const [nama, setNama] = useState('');
   const [password, setPassword] = useState('dosen123');
   const [submitting, setSubmitting] = useState(false);
+
+  const [editing, setEditing] = useState<DosenSummary | null>(null);
+  const [editNidn, setEditNidn] = useState('');
+  const [editNama, setEditNama] = useState('');
+  const [editPass, setEditPass] = useState('');
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
@@ -44,6 +56,42 @@ export function DosenPanel({
       setNidn('');
       setNama('');
       onChanged();
+    } catch {
+      toast.error('Tidak dapat terhubung ke server.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  function startEdit(d: DosenSummary) {
+    setEditing(d);
+    setEditNidn(d.nidn);
+    setEditNama(d.nama);
+    setEditPass('');
+  }
+
+  async function handleUpdate(e: FormEvent) {
+    e.preventDefault();
+    if (!editing) return;
+    setSubmitting(true);
+    try {
+      const payload: Record<string, string> = { nidn: editNidn, nama: editNama };
+      if (editPass.trim()) payload.password = editPass;
+      const res = await fetch(`/api/admin/dosen/${editing.idDosen}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        toast.error(json?.error?.message ?? 'Gagal memperbarui dosen.');
+        return;
+      }
+      toast.success('Data dosen diperbarui.');
+      setEditing(null);
+      onChanged();
+    } catch {
+      toast.error('Tidak dapat terhubung ke server.');
     } finally {
       setSubmitting(false);
     }
@@ -86,14 +134,36 @@ export function DosenPanel({
               <TableCell className="font-mono">{d.nidn}</TableCell>
               <TableCell>{d.nama}</TableCell>
               <TableCell className="text-right">
-                <Button variant="destructive" size="sm" onClick={() => handleDelete(d.idDosen)}>
-                  Hapus
-                </Button>
+                <div className="flex justify-end gap-2">
+                  <Button variant="outline" size="sm" onClick={() => startEdit(d)}>
+                    Edit
+                  </Button>
+                  <ConfirmDeleteButton
+                    itemLabel={`Dosen ${d.nama}`}
+                    onConfirm={() => handleDelete(d.idDosen)}
+                  />
+                </div>
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
+
+      <Dialog open={editing !== null} onOpenChange={(open) => !open && setEditing(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit Dosen #{editing?.idDosen}</DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleUpdate} className="flex flex-col gap-3">
+            <Input placeholder="NIDN" value={editNidn} onChange={(e) => setEditNidn(e.target.value)} required />
+            <Input placeholder="Nama Lengkap" value={editNama} onChange={(e) => setEditNama(e.target.value)} required />
+            <Input type="password" placeholder="Password Baru (opsional)" value={editPass} onChange={(e) => setEditPass(e.target.value)} />
+            <Button type="submit" disabled={submitting}>
+              {submitting ? 'Menyimpan...' : 'Simpan Perubahan'}
+            </Button>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

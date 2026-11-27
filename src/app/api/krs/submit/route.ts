@@ -17,7 +17,10 @@ export async function POST(request: NextRequest) {
     }
     const raw = await request.json().catch(() => ({}));
     const { periode } = SubmitSchema.parse(raw ?? {});
-    const snapshot = await submitStudentKrs(session.nim, periode ?? ACTIVE_PERIODE);
+    if (periode && periode !== ACTIVE_PERIODE) {
+      throw new AppError('BAD_REQUEST', 'Periode KRS tidak aktif.', 400);
+    }
+    const snapshot = await submitStudentKrs(session.nim, ACTIVE_PERIODE);
     return ok(snapshot);
   } catch (err) {
     return handleApiError(err);

@@ -4,8 +4,10 @@ import {
   listMahasiswa,
   listMataKuliah,
 } from '@/lib/admin/master-service';
+import { requirePortalRole } from '@/lib/auth/guard';
 
 export default async function AdminMasterPage() {
+  await requirePortalRole('admin');
   const [dosenRes, mhsRes, mkRes] = await Promise.all([
     listDosen({ page: 1, pageSize: 100 }),
     listMahasiswa({ page: 1, pageSize: 100 }),
