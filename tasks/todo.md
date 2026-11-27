@@ -93,13 +93,13 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 **Description:** Mengimplementasikan service, Route Handlers, dan halaman Admin untuk CRUD `Dosen`, `Mahasiswa`, dan `Mata_Kuliah`, termasuk pembuatan akun `Pengguna` terkait secara atomik dalam satu transaksi.
 
 **Acceptance criteria:**
-- [ ] Pembuatan Mahasiswa/Dosen otomatis membuat akun `Pengguna` (`username` = `nim`/`nidn`) dalam satu transaksi.
-- [ ] Daftar master mendukung pencarian & paginasi dan tidak pernah mengembalikan `password`.
-- [ ] Penghapusan record yang masih direferensikan `Kelas` atau `KRS` mengembalikan `409 CONFLICT` dengan pesan jelas.
+- [x] Pembuatan Mahasiswa/Dosen otomatis membuat akun `Pengguna` (`username` = `nim`/`nidn`) dalam satu transaksi.
+- [x] Daftar master mendukung pencarian & paginasi dan tidak pernah mengembalikan `password`.
+- [x] Penghapusan record yang masih direferensikan `Kelas` atau `KRS` mengembalikan `409 CONFLICT` dengan pesan jelas.
 
 **Verification:**
-- [ ] Tests pass: `npm test -- tests/lib/master-service.test.ts`
-- [ ] Typecheck passes: `npm run typecheck`
+- [x] Tests pass: `npm test -- tests/lib/master-service.test.ts`
+- [x] Typecheck passes: `npm run typecheck`
 
 **Dependencies:** Task 4  
 **Files likely touched:** `src/lib/admin/master-service.ts`, `src/app/api/admin/dosen/*`, `src/app/api/admin/mahasiswa/*`, `src/app/api/admin/mata-kuliah/*`, `src/app/(portal)/admin/page.tsx`, `src/app/(portal)/admin/master/page.tsx`, `src/components/admin/MasterManager.tsx`, `tests/lib/master-service.test.ts`  

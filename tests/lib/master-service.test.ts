@@ -59,16 +59,13 @@ describe('master data schemas and Postgres error mapping', () => {
     ).toBe(true);
   });
 
-  it('maps Postgres 23505 and 23503 error codes to 409 CONFLICT AppError', () => {
-    const uniqueErr = mapDbError({ code: '23505' }, 'Duplikat data');
-    expect(uniqueErr).toBeInstanceOf(AppError);
-    expect((uniqueErr as AppError).code).toBe('CONFLICT');
-    expect((uniqueErr as AppError).status).toBe(409);
-
-    const fkErr = mapDbError({ code: '23503' }, 'Masih dipakai');
-    expect(fkErr).toBeInstanceOf(AppError);
-    expect((fkErr as AppError).code).toBe('CONFLICT');
-    expect((fkErr as AppError).status).toBe(409);
+  it('maps Postgres 23505, 23503, and 23001 error codes to 409 CONFLICT AppError', () => {
+    for (const pgCode of ['23505', '23503', '23001']) {
+      const mapped = mapDbError({ code: pgCode }, 'Konflik relasi/duplikat');
+      expect(mapped).toBeInstanceOf(AppError);
+      expect((mapped as AppError).code).toBe('CONFLICT');
+      expect((mapped as AppError).status).toBe(409);
+    }
   });
 });
 
