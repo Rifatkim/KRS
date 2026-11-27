@@ -155,9 +155,9 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 **Description:** Membangun UI pengisian KRS mahasiswa (lengkap dengan info sisa kuota kelas & batas SKS — Output #7), halaman jadwal kuliah mingguan terurut (Output #3), dan halaman Kartu KRS siap cetak dengan aturan CSS `@media print` (Output #2).
 
 **Acceptance criteria:**
-- [ ] Dashboard mahasiswa menampilkan IPS, batas SKS, total SKS aktif, status KRS, serta sisa kuota setiap kelas.
-- [ ] Pesan error bentrok jadwal, kuota habis, duplikasi MK, dan batas SKS ditampilkan jelas via alert/toast `sonner`.
-- [ ] Halaman `/mahasiswa/jadwal` dan `/mahasiswa/cetak-krs` tampil bersih serta hasil print/PDF tidak memuat sidebar navigasi web.
+- [x] Dashboard mahasiswa menampilkan IPS, batas SKS, total SKS aktif, status KRS, serta sisa kuota setiap kelas.
+- [x] Pesan error bentrok jadwal, kuota habis, duplikasi MK, dan batas SKS ditampilkan jelas via alert/toast `sonner`.
+- [x] Halaman `/mahasiswa/jadwal` dan `/mahasiswa/cetak-krs` tampil bersih serta hasil print/PDF tidak memuat sidebar navigasi web.
 
 **Verification:**
 - [ ] Build succeeds: `npm run typecheck && npm run build`
@@ -170,8 +170,8 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 ---
 
 ## Checkpoint: After Tasks 7-8 (Core KRS & Student Outputs)
-- [ ] Transaksi KRS atomik dan uji race-condition pada Neon lulus 100%.
-- [ ] Output #2 (Cetak KRS), #3 (Jadwal), dan #7 (Info Sisa Kuota & Batas SKS) berjalan end-to-end.
+- [x] Transaksi KRS atomik dan uji race-condition pada Neon lulus 100%.
+- [x] Output #2 (Cetak KRS), #3 (Jadwal), dan #7 (Info Sisa Kuota & Batas SKS) berjalan end-to-end.
 
 ---
 
@@ -181,13 +181,13 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 **Description:** Membangun service, Route Handlers, dan UI antrean validasi KRS bagi Dosen Wali untuk meninjau rincian mata kuliah mahasiswa bimbingannya lalu menyetujui (`'disetujui'`) atau menolak (`'ditolak'`).
 
 **Acceptance criteria:**
-- [ ] Dosen Wali hanya dapat melihat dan memvalidasi KRS mahasiswa dengan `mahasiswa.id_dosen === session.idDosen` (anti-IDOR `403 FORBIDDEN`).
-- [ ] Hanya KRS berstatus `'diajukan'` yang dapat diubah ke `'disetujui'` atau `'ditolak'`.
-- [ ] Setelah `'disetujui'`, KRS terkunci di portal mahasiswa dan berstatus sah pada Kartu KRS cetak.
+- [x] Dosen Wali hanya dapat melihat dan memvalidasi KRS mahasiswa dengan `mahasiswa.id_dosen === session.idDosen` (anti-IDOR `403 FORBIDDEN`).
+- [x] Hanya KRS berstatus `'diajukan'` yang dapat diubah ke `'disetujui'` atau `'ditolak'`.
+- [x] Setelah `'disetujui'`, KRS terkunci di portal mahasiswa dan berstatus sah pada Kartu KRS cetak.
 
 **Verification:**
-- [ ] Tests pass: `npm test -- tests/lib/dosen-validation.test.ts`
-- [ ] Typecheck passes: `npm run typecheck`
+- [x] Tests pass: `npm test -- tests/lib/dosen-validation.test.ts`
+- [x] Typecheck passes: `npm run typecheck`
 
 **Dependencies:** Task 8  
 **Files likely touched:** `src/lib/dosen/validation-service.ts`, `src/app/api/dosen/krs/route.ts`, `src/app/api/dosen/krs/[id_krs]/validate/route.ts`, `src/app/(portal)/dosen/page.tsx`, `src/components/dosen/ValidationQueue.tsx`, `tests/lib/dosen-validation.test.ts`  
@@ -199,13 +199,13 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 **Description:** Mengimplementasikan query SQL laporan, endpoint terotorisasi, ekspor CSV aman, dan dashboard laporan untuk Output #4 (Rekap SKS per Mahasiswa), Output #5 (Peserta & Kuota per Kelas), dan Output #6 (Persetujuan KRS oleh Dosen Wali).
 
 **Acceptance criteria:**
-- [ ] Admin dapat mengakses ketiga laporan lintas seluruh prodi dan dosen wali dengan filter & paginasi.
-- [ ] Dosen Wali pada `/dosen/laporan` hanya melihat data mahasiswa bimbingan dan rekap miliknya sendiri.
-- [ ] Ekspor CSV menangani escaping dan formula injection guard dengan aman.
+- [x] Admin dapat mengakses ketiga laporan lintas seluruh prodi dan dosen wali dengan filter & paginasi.
+- [x] Dosen Wali pada `/dosen/laporan` hanya melihat data mahasiswa bimbingan dan rekap miliknya sendiri.
+- [x] Ekspor CSV menangani escaping dan formula injection guard dengan aman.
 
 **Verification:**
-- [ ] Tests pass: `npm test -- tests/lib/report-queries.test.ts`
-- [ ] Typecheck passes: `npm run typecheck`
+- [x] Tests pass: `npm test -- tests/lib/report-queries.test.ts`
+- [x] Typecheck passes: `npm run typecheck`
 
 **Dependencies:** Task 9  
 **Files likely touched:** `src/lib/reports/report-queries.ts`, `src/app/api/reports/rekap-sks/route.ts`, `src/app/api/reports/peserta-kelas/route.ts`, `src/app/api/reports/persetujuan-dosen/route.ts`, `src/app/(portal)/admin/laporan/page.tsx`, `src/app/(portal)/dosen/laporan/page.tsx`, `src/components/reports/ReportsDashboard.tsx`, `tests/lib/report-queries.test.ts`  
