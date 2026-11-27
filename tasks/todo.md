@@ -137,13 +137,13 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 **Description:** Membangun validator aturan KRS dan engine transaksi PostgreSQL menggunakan `Pool` (`SELECT ... FROM kelas ... ORDER BY id_kelas ASC FOR UPDATE`, cek kuota, cek duplikasi `kd_mk`, cek bentrok jadwal, cek batas SKS per IPS, kelola `'aktif'`/`'batal'`, serta pengajuan KRS).
 
 **Acceptance criteria:**
-- [ ] Uji konkurensi membuktikan 2 request paralel pada `kuota = 1` hanya meloloskan 1 mahasiswa (`terisi = 1`) dan 1 ditolak `409 QUOTA_EXCEEDED`.
-- [ ] Kelas yang pernah dibatalkan (`'batal'`) bisa diambil ulang (re-aktivasi `'aktif'`) tanpa error duplikat PK, dan item `'batal'` tidak memicu bentrok atau menambah `tot_sks`.
-- [ ] KRS berstatus `'diajukan'` atau `'disetujui'` menolak perubahan (`409 KRS_LOCKED`); KRS `'ditolak'` dapat direvisi kembali.
+- [x] Uji konkurensi membuktikan 2 request paralel pada `kuota = 1` hanya meloloskan 1 mahasiswa (`terisi = 1`) dan 1 ditolak `409 QUOTA_EXCEEDED`.
+- [x] Kelas yang pernah dibatalkan (`'batal'`) bisa diambil ulang (re-aktivasi `'aktif'`) tanpa error duplikat PK, dan item `'batal'` tidak memicu bentrok atau menambah `tot_sks`.
+- [x] KRS berstatus `'diajukan'` atau `'disetujui'` menolak perubahan (`409 KRS_LOCKED`); KRS `'ditolak'` dapat direvisi kembali.
 
 **Verification:**
-- [ ] Tests pass: `npm test -- tests/lib/krs-validators.test.ts tests/integration/krs-concurrency.test.ts`
-- [ ] Typecheck passes: `npm run typecheck`
+- [x] Tests pass: `npm test -- tests/lib/krs-validators.test.ts tests/integration/krs-concurrency.test.ts`
+- [x] Typecheck passes: `npm run typecheck`
 
 **Dependencies:** Task 6  
 **Files likely touched:** `src/lib/krs/validators.ts`, `src/lib/krs/krs-transaction.ts`, `src/app/api/krs/current/route.ts`, `src/app/api/krs/items/route.ts`, `src/app/api/krs/submit/route.ts`, `tests/lib/krs-validators.test.ts`, `tests/integration/krs-concurrency.test.ts`  
