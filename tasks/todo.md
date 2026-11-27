@@ -34,7 +34,7 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 
 **Verification:**
 - [x] Tests pass: `npm test -- tests/db/schema.test.ts`
-- [ ] Push & seed ke Neon berhasil: `npm run db:push && npm run db:seed`
+- [x] Push & seed ke Neon berhasil: `npm run db:push && npm run db:seed`
 
 **Dependencies:** Task 1  
 **Files likely touched:** `drizzle.config.ts`, `src/db/schema.ts`, `src/db/index.ts`, `src/db/seed.ts`, `tests/db/schema.test.ts`  
@@ -43,9 +43,9 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 ---
 
 ## Checkpoint: After Tasks 1-2 (Foundation)
-- [ ] Unit test foundation & `npm run typecheck` lulus.
-- [ ] 7 tabel terbentuk di Neon PostgreSQL beserta data awal demo.
-- [ ] Review dengan user sebelum masuk ke fitur autentikasi & modul.
+- [x] Unit test foundation & `npm run typecheck` lulus.
+- [x] 7 tabel terbentuk di Neon PostgreSQL beserta data awal demo.
+- [x] Review dengan user sebelum masuk ke fitur autentikasi & modul.
 
 ---
 
@@ -55,13 +55,13 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 **Description:** Membangun modul password hashing (`bcryptjs`), penandatanganan & verifikasi cookie sesi JWT `httpOnly` (`jose`), rate limiter best-effort untuk login, serta helper `requireSession()` dan `requireRole()`.
 
 **Acceptance criteria:**
-- [ ] Password di-hash dan diverifikasi menggunakan `bcryptjs` tanpa log plaintext.
-- [ ] Cookie `krs_session` menggunakan `httpOnly`, `sameSite: 'lax'`, dan `secure` di production.
-- [ ] `requireRole()` menolak peran yang tidak sesuai dengan status `401`/`403`.
+- [x] Password di-hash dan diverifikasi menggunakan `bcryptjs` tanpa log plaintext.
+- [x] Cookie `krs_session` menggunakan `httpOnly`, `sameSite: 'lax'`, dan `secure` di production.
+- [x] `requireRole()` menolak peran yang tidak sesuai dengan status `401`/`403`.
 
 **Verification:**
-- [ ] Tests pass: `npm test -- tests/lib/auth.test.ts`
-- [ ] Typecheck passes: `npm run typecheck`
+- [x] Tests pass: `npm test -- tests/lib/auth.test.ts`
+- [x] Typecheck passes: `npm run typecheck`
 
 **Dependencies:** Task 1  
 **Files likely touched:** `src/lib/auth/password.ts`, `src/lib/auth/session.ts`, `src/lib/auth/rate-limit.ts`, `src/lib/auth/guard.ts`, `tests/lib/auth.test.ts`  
