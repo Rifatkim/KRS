@@ -111,12 +111,12 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 **Description:** Mengimplementasikan service, Route Handlers, dan UI Admin untuk CRUD `Kelas` (`kd_mk`, `id_dosen`, `hari`, `jam_mul`, `jam_sel`, `ruang`, `kuota`) dengan validasi rentang jam, batas `kuota >= terisi`, dan pencegahan bentrok ruang/dosen.
 
 **Acceptance criteria:**
-- [ ] Validasi menolak `jam_sel <= jam_mul`, `kuota <= 0`, dan `kuota < terisi`.
-- [ ] Sistem mendeteksi bentrok jadwal ruang atau dosen pada hari dan jam yang tumpang tindih.
-- [ ] Penghapusan kelas yang sudah memiliki `detail_krs` ditolak bersih (`409 CONFLICT`).
+- [x] Validasi menolak `jam_sel <= jam_mul`, `kuota <= 0`, dan `kuota < terisi`.
+- [x] Sistem mendeteksi bentrok jadwal ruang atau dosen pada hari dan jam yang tumpang tindih.
+- [x] Penghapusan kelas yang sudah memiliki `detail_krs` ditolak bersih (`409 CONFLICT`).
 
 **Verification:**
-- [ ] Tests pass: `npm test -- tests/lib/kelas-service.test.ts`
+- [x] Tests pass: `npm test -- tests/lib/kelas-service.test.ts`
 - [ ] Manual check: Admin dapat membuka kelas baru dan melihatnya langsung di katalog.
 
 **Dependencies:** Task 5  
@@ -126,7 +126,7 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 ---
 
 ## Checkpoint: After Tasks 3-6 (Auth & Admin Master/Kelas)
-- [ ] Seluruh unit test & typecheck lulus.
+- [x] Seluruh unit test & typecheck lulus.
 - [ ] Admin dapat login, menambah dosen/mahasiswa/MK/kelas, dan akun baru bisa login.
 
 ---
