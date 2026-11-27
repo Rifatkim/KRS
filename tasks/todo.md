@@ -28,12 +28,12 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 **Description:** Mendefinisikan tepat 7 tabel PostgreSQL sesuai laporan M3 (`pengguna`, `dosen`, `mahasiswa`, `mata_kuliah`, `kelas`, `krs`, `detail_krs`) beserta constraint dan indeks FK di Drizzle, mengonfigurasi `Pool` Neon (`drizzle-orm/neon-serverless`), dan menulis script seed demo idempoten.
 
 **Acceptance criteria:**
-- [ ] `src/db/schema.ts` memiliki tepat 7 tabel dengan `nim` & `kd_mk` bertipe `VARCHAR(10)`, `UNIQUE (nim, periode)`, seluruh `CHECK` constraint, dan 4 indeks FK.
-- [ ] `src/db/index.ts` memakai `@neondatabase/serverless` `Pool` untuk transaksi stateful.
-- [ ] `src/db/seed.ts` mengisi akun Admin, 2 Dosen Wali, 3 Mahasiswa (variasi IPS), Mata Kuliah, dan Kelas secara idempoten.
+- [x] `src/db/schema.ts` memiliki tepat 7 tabel dengan `nim` & `kd_mk` bertipe `VARCHAR(10)`, `UNIQUE (nim, periode)`, seluruh `CHECK` constraint, dan 4 indeks FK.
+- [x] `src/db/index.ts` memakai `@neondatabase/serverless` `Pool` untuk transaksi stateful.
+- [x] `src/db/seed.ts` mengisi akun Admin, 2 Dosen Wali, 3 Mahasiswa (variasi IPS), Mata Kuliah, dan Kelas secara idempoten.
 
 **Verification:**
-- [ ] Tests pass: `npm test -- tests/db/schema.test.ts`
+- [x] Tests pass: `npm test -- tests/db/schema.test.ts`
 - [ ] Push & seed ke Neon berhasil: `npm run db:push && npm run db:seed`
 
 **Dependencies:** Task 1  
