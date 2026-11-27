@@ -73,12 +73,12 @@ Acuan rencana detail: [tasks/plan.md](file:///d:/KULIAH/Semester_5/SBD/WEB/tasks
 **Description:** Membangun endpoint `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`, middleware proteksi rute multi-role, layout portal (`PortalShell.tsx`), dan halaman `/login` terpadu untuk NPM (Mahasiswa), NIDN/ID (Dosen), dan ID Staff (Admin).
 
 **Acceptance criteria:**
-- [ ] Login mahasiswa via NPM + password, dosen via NIDN + password, dan admin via ID Staff + password berfungsi dan redirect sesuai role.
-- [ ] Login gagal selalu mengembalikan `401 INVALID_CREDENTIALS` tanpa membocorkan field penyebab maupun data password.
-- [ ] `src/middleware.ts` memblokir akses unauthenticated dan lintas-role ke `/admin/*`, `/dosen/*`, `/mahasiswa/*`.
+- [x] Login mahasiswa via NPM + password, dosen via NIDN + password, dan admin via ID Staff + password berfungsi dan redirect sesuai role.
+- [x] Login gagal selalu mengembalikan `401 INVALID_CREDENTIALS` tanpa membocorkan field penyebab maupun data password.
+- [x] `src/middleware.ts` memblokir akses unauthenticated dan lintas-role ke `/admin/*`, `/dosen/*`, `/mahasiswa/*`. *(Implementasi Next.js 16 menggunakan `src/proxy.ts` + server layout guard)*
 
 **Verification:**
-- [ ] Tests pass: `npm test -- tests/api/auth-login.test.ts`
+- [x] Tests pass: `npm test -- tests/api/auth-login.test.ts`
 - [ ] Manual check: Login & logout ketiga role di browser berfungsi normal.
 
 **Dependencies:** Task 2, Task 3  
