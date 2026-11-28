@@ -26,14 +26,16 @@ export default async function AdminDashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {stats.map((item) => (
           <Link key={item.label} href={item.href}>
-            <Card className="hover:border-primary/50 transition-colors">
+            <Card className="btn-press hover:border-[#8C1515]/50 hover:shadow-xs transition-all">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">
+                <CardTitle className="text-xs font-medium text-muted-foreground">
                   {item.label}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold">{item.value}</p>
+                <p className="text-2xl font-bold font-mono tabular-nums text-zinc-900">
+                  {item.value}
+                </p>
               </CardContent>
             </Card>
           </Link>
